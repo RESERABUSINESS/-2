@@ -45,3 +45,7 @@ example
 # secrets
 .env
 supabase/functions/.env
+
+# خط ثمانية: ترخيصه يمنع رفعه أو إعادة توزيعه، فيبقى على جهازك بس (شوفي README)
+assets/fonts/*
+!assets/fonts/README.md

@@ -15,7 +15,7 @@
 
 ## التقنية
 
-- **التطبيق:** Expo SDK 58 + React Native + TypeScript + Expo Router، وخط IBM Plex Sans Arabic، والأرقام بالعربي (٠-٩).
+- **التطبيق:** Expo SDK 58 + React Native + TypeScript + Expo Router، والأرقام بالعربي (٠-٩). الخط «ثمانية سانس» على الجوال لو ملفاته موجودة (شوفي «الخط» تحت)، وإلا IBM Plex Sans Arabic.
 - **الخلفية:** Supabase (تسجيل برقم الجوال OTP، Postgres + RLS، Storage خاص، Edge Functions).
 - **قراءة الفواتير:** Claude API (`claude-opus-5-5`) مع structured outputs، من داخل Edge Function فقط.
 - **سعر الذهب:** GoldAPI أو Metals-API عن طريق Edge Function، مع كاش ٥ دقائق في جدول `gold_price_cache`.
@@ -137,6 +137,14 @@ npx expo run:ios
 - **الإشعارات** تحتاج `extra.eas.projectId` في `app.json`، وينضاف لما تشغلين `eas init`.
 - **RTL:** إعداد `expo-localization` (`forcesRTL`) يطبّقه من أول تشغيل في الـ dev build. في Expo Go يطبّق من ثاني تشغيل.
 - **نسخة الويب** للمعاينة بس. الاشتراك والكاميرا والإشعارات للجوال.
+
+### ٥. الخط (اختياري)
+ملفات «ثمانية سانس» **ما تنرفع على git**، لأن ترخيص ثمانية يمنع رفع الخط أو إتاحته للتحميل، والمستودع عام. حمّليه من https://font.thmanyah.com وحطي الملفات الثلاثة في `assets/fonts/` بالأسماء المكتوبة في `assets/fonts/README.md`، وبعدها شغّلي `npx expo start -c`.
+
+- `metro.config.js` يشوف إذا الملفات موجودة: موجودة → ثمانية على iOS وأندرويد. مو موجودة → IBM Plex. وما يحتاج تعدلين أي كود.
+- الويب دايماً على IBM Plex، لأن خط الويب ينحمّل كملف يقدر أي أحد ياخذه، والترخيص يمنع هذا.
+- `.easignore` نسخة من `.gitignore` بدون استثناء الخط، عشان EAS ياخذ الملفات من جهازك وقت البناء. أي تعديل على `.gitignore` سوّيه فيه بعد.
+- ثمانية ما فيه وزن SemiBold، فالعناوين والأرقام تاخذ Bold.
 
 ---
 

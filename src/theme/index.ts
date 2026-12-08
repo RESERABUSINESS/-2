@@ -1,4 +1,5 @@
 import type { TextStyle } from 'react-native';
+import { brandFonts } from 'ayar-brand-fonts';
 
 export const colors = {
   bg: '#FAF8F3',
@@ -17,12 +18,18 @@ export const colors = {
   white: '#FFFFFF',
 } as const;
 
-export const fonts = {
+const plexFonts = {
   regular: 'IBMPlexSansArabic_400Regular',
   medium: 'IBMPlexSansArabic_500Medium',
   semibold: 'IBMPlexSansArabic_600SemiBold',
   bold: 'IBMPlexSansArabic_700Bold',
-} as const;
+};
+
+/** خط ثمانية على الجوال لو ملفاته موجودة، وإلا IBM Plex Sans Arabic (شوفي metro.config.js) */
+export const fonts: Readonly<typeof plexFonts> = brandFonts?.families ?? plexFonts;
+
+/** ملفات خط الهوية اللي لازم تنحمّل مع IBM Plex */
+export const brandFontSources = brandFonts?.sources ?? {};
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 export const radius = { sm: 8, md: 12, lg: 16, pill: 999 } as const;

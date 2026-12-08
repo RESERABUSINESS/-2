@@ -15,7 +15,7 @@ import { I18nManager, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '@/hooks/auth';
 import { DataProvider } from '@/hooks/data';
-import { colors, fonts } from '@/theme';
+import { brandFontSources, colors, fonts } from '@/theme';
 
 // التطبيق عربي بالكامل. على الجوال، إعداد expo-localization (forcesRTL) يطبّقه من أول تشغيل في الـ dev build.
 if (Platform.OS !== 'web' && !I18nManager.isRTL) {
@@ -43,6 +43,7 @@ export default function RootLayout() {
     IBMPlexSansArabic_500Medium,
     IBMPlexSansArabic_600SemiBold,
     IBMPlexSansArabic_700Bold,
+    ...brandFontSources,
     ...Ionicons.font,
   });
 
